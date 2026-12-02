@@ -15,14 +15,14 @@ function App(){
                <Link to ="/services">Services</Link>
                <Link to='/bucket'>Bucket</Link>
                <Link to='/addItem'>Add-Item</Link>
-               <Link to="/signin">Login</Link>
+               <Link to="/signin">SignIn</Link>
             </ul>
-              <div style={{background:"lightgray", padding: "5px", margin: "auto", 
+              {/* <div style={{background:"lightgray", padding: "5px", margin: "auto", 
                 marginRight:"10px", border:"1px solid gray",textAlign: "center",  
                 alignItems:"center", lineHeight:""}}>
                 
-                    <Link to="/signin">Login</Link>
-              </div>
+                    <Link to="/signin">SignIn</Link>
+              </div> */}
         </nav>
         <Routes>
             <Route path='/' element={<Home/>}></Route>

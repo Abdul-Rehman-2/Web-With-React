@@ -1,19 +1,20 @@
 import SignUp from './SignUp'
 import { useState } from "react";
-import { useNavigate, Navigate, replace } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import {signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup} from 'firebase/auth'
 import {auth} from '../firebase/firebaseinit'  
 
 function SignIn(){
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showSignUp, setShowSignUp] = useState(false)
 
   const navigate =useNavigate()
   const handleSubmit = async function(){
     try{
       const userCredential = await signInWithEmailAndPassword(auth, email, password)
       alert(userCredential.user.email)
-      return <Navigate to="/home" replace />
+      navigate('/home')
     }catch(error){
       alert(error.message)
     }
@@ -22,9 +23,9 @@ function SignIn(){
   const onCancel = function(){
     navigate('/home')
   }
-  const controlSignIn = function(){
+  const controlSignIn =  async function(){
     const provider = new GoogleAuthProvider()
-    const userCredential = signInWithPopup(auth, provider)
+    const userCredential =await signInWithPopup(auth, provider)
     alert(userCredential.user.email)
   } 
   
