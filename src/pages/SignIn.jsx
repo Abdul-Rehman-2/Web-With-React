@@ -14,10 +14,11 @@ function SignIn(){
     try{
       const userCredential = await signInWithEmailAndPassword(auth, email, password)
       alert(userCredential.user.email)
-      navigate('/home')
+      
     }catch(error){
       alert(error.message)
     }
+    return <Navigate to="/home" />
   }
 
   const onCancel = function(){
